@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSRTC Bus Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d32f2f">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3448/3448339.png">
+</head>
+<body>
+
+<div class="app-container">
+    
+    <div id="login-screen" class="screen active">
+        <div class="login-box">
+            <div class="logo-circle">
+                <i class="fa-solid fa-bus"></i>
+            </div>
+            <h2>KSRTC Live</h2>
+            <p>Track your journey in real-time</p>
+            <input type="text" placeholder="Phone Number" value="+91 9876543210">
+            <button class="btn" onclick="app.login()">Login</button>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="screen">
+        <div class="header">
+            <span><i class="fa-solid fa-bars"></i> KSRTC</span>
+            <button class="btn-outline" onclick="app.showFeedback()">Feedback</button>
+        </div>
+        <div class="content">
+            <input type="text" placeholder="Search Bus Number..." class="search-bar">
+            
+            <div class="bus-card" onclick="app.trackBus('120')">
+                <h3>Bus 120 <span>KA-01-F-1234</span></h3>
+                <p><strong>Bangalore ➔ Mysore</strong></p>
+                <div class="status-badge delayed"><i class="fa-solid fa-clock"></i> Delayed: 10 mins</div>
+            </div>
+
+            <div class="bus-card" onclick="app.trackBus('340')">
+                <div class="bus-content green-border">
+                    <h3>Route 340 <span>KL-15-A-9988</span></h3>
+                    <p><strong>Kochi ➔ Thrissur</strong></p>
+                    <div class="status-badge on-time"><i class="fa-solid fa-check"></i> On Time</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tracking-screen" class="screen full-height">
+        <div class="header">
+            <i class="fa-solid fa-arrow-left back-btn" onclick="app.goBack()"></i>
+            <span>Bus 120 Live</span>
+            <i class="fa-solid fa-share-nodes"></i>
+        </div>
+        
+        <div class="map-container">
+            <div class="alert-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div><strong>Delay Alert:</strong> Bus delayed by traffic.</div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box"><span>Speed</span><strong>42 km/h</strong></div>
+                <div class="stat-box"><span>Next Stop</span><strong>Ramanagara</strong></div>
+                <div class="stat-box red"><span>ETA</span><strong><span id="eta">15</span> min</strong></div>
+            </div>
+            <div id="map"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
